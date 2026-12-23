@@ -1,0 +1,38 @@
+name: Multi-language Docker Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Java image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./java-app
+          push: false
+          tags: multi-java-app:ci
+
+      - name: Build Python image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./python-app
+          push: false
+          tags: multi-python-app:ci
+
+      - name: Build React image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./react-app
+          push: false
+          tags: multi-react-app:ci

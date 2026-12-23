@@ -1,0 +1,9 @@
+# Learning example only: Maven/JDK build tools remain in the final image.
+FROM maven:3.9.9-eclipse-temurin-21
+WORKDIR /app
+COPY pom.xml .
+COPY src ./src
+RUN mvn -B clean package -DskipTests
+EXPOSE 8081
+ENV SERVER_PORT=8081
+CMD ["java", "-jar", "target/java-docker-demo-1.0.0.jar"]
