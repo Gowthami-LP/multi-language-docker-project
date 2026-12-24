@@ -1,3 +1,4 @@
+
 name: Multi-language Docker Build
 
 on:
@@ -6,16 +7,24 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   build-images:
+    name: Build Docker Images
     runs-on: ubuntu-latest
+
     steps:
+      # Step 1: Checkout source code
       - name: Checkout source
         uses: actions/checkout@v4
 
+      # Step 2: Configure Docker Buildx
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      # Step 3: Build Java image
       - name: Build Java image
         uses: docker/build-push-action@v6
         with:
@@ -23,6 +32,7 @@ jobs:
           push: false
           tags: multi-java-app:ci
 
+      # Step 4: Build Python image
       - name: Build Python image
         uses: docker/build-push-action@v6
         with:
@@ -30,6 +40,7 @@ jobs:
           push: false
           tags: multi-python-app:ci
 
+      # Step 5: Build React image
       - name: Build React image
         uses: docker/build-push-action@v6
         with:

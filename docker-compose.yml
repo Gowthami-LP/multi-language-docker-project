@@ -1,10 +1,10 @@
+
 services:
   java-app:
     build:
       context: ./java-app
       dockerfile: Dockerfile
     image: multi-java-app:local
-    container_name: multi-java-app
     ports:
       - "8081:8081"
     restart: unless-stopped
@@ -14,7 +14,6 @@ services:
       context: ./python-app
       dockerfile: Dockerfile
     image: multi-python-app:local
-    container_name: multi-python-app
     ports:
       - "8000:8000"
     restart: unless-stopped
@@ -24,7 +23,6 @@ services:
       context: ./react-app
       dockerfile: Dockerfile
     image: multi-react-app:local
-    container_name: multi-react-app
     ports:
       - "3000:80"
     restart: unless-stopped
