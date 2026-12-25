@@ -1,3 +1,16 @@
 -r requirements.txt
+
+# Testing
 pytest==8.3.5
 httpx==0.28.1
+pytest-cov
+
+# Code Quality and Formatting
+ruff
+black
+mypy
+pylint
+
+# Security Scanning
+bandit
+pip-audit
