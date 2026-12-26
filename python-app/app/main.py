@@ -1,30 +1,33 @@
 """
 Main module for the Python FastAPI application.
-
-This module initializes the FastAPI application and defines
-the home and health-check endpoints.
 """
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 app = FastAPI(
     title="Python FastAPI Docker Demo",
-    description="A simple FastAPI application containerized with a multi-stage Dockerfile.",
+    description="A simple FastAPI application.",
     version="1.0.0",
 )
 
 
 @app.get("/")
-def home():
-    """Return the application welcome message and running status."""
-    return {
-        "application": "Python FastAPI",
-        "message": "Hello from the Python Docker container!",
-        "status": "running",
-    }
+def get_home():
+    """Return the application welcome message and status."""
+    try:
+        return {
+            "application": "Python FastAPI",
+            "message": "Hello from the Python Docker container!",
+            "status": "running",
+        }
+    except Exception as error:
+        raise HTTPException(status_code=500, detail=str(error)) from error
 
 
 @app.get("/health")
-def health():
-    """Return the application health status."""
-    return {"status": "healthy"}
+def check_health():
+    """Check and return the application health status."""
+    try:
+        return {"status": "healthy"}
+    except Exception as error:
+        raise HTTPException(status_code=500, detail=str(error)) from error
